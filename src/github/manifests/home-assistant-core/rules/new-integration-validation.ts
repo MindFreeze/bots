@@ -1,6 +1,7 @@
 import { EventType } from "../../../engine/event.js";
 import type { RuleContext } from "../../../engine/model/rule-context.js";
 import { type CheckOutcome, check } from "../../../engine/rule.js";
+import { addedActions } from "../helpers/actions.js";
 import { NEW_INTEGRATION_LABEL } from "../helpers/change-type.js";
 import { addedLines } from "../helpers/integration-manifest.js";
 import { isNewIntegrationPR } from "../helpers/new-integration.js";
@@ -110,6 +111,15 @@ async function evaluate(ctx: RuleContext<HandledEvent>): Promise<CheckOutcome | 
     );
   }
 
+  const actions = addedActions(own);
+  const hasPlatform = own.some((p) => p.type === "platform");
+  if (hasPlatform && actions.length > 0) {
+    issues.push(
+      `Remove the actions (${actions.join(", ")}) — add them in a follow-up PR once the ` +
+        `integration and its platform are merged. See the ${REVIEW_PROCESS}.`,
+    );
+  }
+
   const flows = [...(await deferredFlows(ctx, own))].sort().map((f) => `\`${f}\``);
   if (flows.length > 0) {
     issues.push(
@@ -129,7 +139,7 @@ export const newIntegrationValidation = check({
   title: "New integration validation",
   description:
     "Validates new-integration PRs for platform count, diagnostics, config entry migrations, " +
-    "and reauth/reconfigure flows (which belong in follow-up PRs)",
+    "actions, and reauth/reconfigure flows (which belong in follow-up PRs)",
   events: [
     EventType.PULL_REQUEST_OPENED,
     EventType.PULL_REQUEST_REOPENED,
