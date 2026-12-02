@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.12.0](https://github.com/OpenHomeFoundation/bots/compare/v0.11.0...v0.12.0) (2026-12-02)
+
+
+### ✨ New features
+
+* **core:** fail new-integration PRs that change files outside the integration ([#103](https://github.com/OpenHomeFoundation/bots/issues/103)) ([b37732b](https://github.com/OpenHomeFoundation/bots/commit/b37732b8367089bf2103f0939db91fe3da6fd071))
+* **github:** sweep hourly for unnoticed merge conflicts ([#197](https://github.com/OpenHomeFoundation/bots/issues/197)) ([d68fcef](https://github.com/OpenHomeFoundation/bots/commit/d68fcef932335c653afe62742c3b67984420449b))
+
+
+### 🐛 Bug fixes
+
+* **core:** count dot-folders towards the small-pr threshold ([#199](https://github.com/OpenHomeFoundation/bots/issues/199)) ([5d1f116](https://github.com/OpenHomeFoundation/bots/commit/5d1f1161f2e4b9137b939309afed3b667ea90643))
+* **github:** leave unsettled merge state alone in sweeps ([#200](https://github.com/OpenHomeFoundation/bots/issues/200)) ([969ea2c](https://github.com/OpenHomeFoundation/bots/commit/969ea2c5f7ca500d9d0c06e57bbc73e1308237d7))
+
+
+### 🧰 Maintenance
+
+* **core:** fix the subpackage test after the outside-files check ([#201](https://github.com/OpenHomeFoundation/bots/issues/201)) ([de73cc5](https://github.com/OpenHomeFoundation/bots/commit/de73cc5808e8d2b49033ae1ac1797f2970b76a08))
+
 ## [0.11.0](https://github.com/OpenHomeFoundation/bots/compare/v0.10.0...v0.11.0) (2026-11-30)
 
 
