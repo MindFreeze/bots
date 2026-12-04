@@ -242,6 +242,7 @@ export function claCheck(getStore: (env: Env) => ClaStore | undefined): Rule {
     description:
       "Requires every commit author and the PR opener to have signed the Contributor License Agreement.",
     statusSections: [{ id: "cla", title: "CLA", waivableBy: "member" }],
+    allowReleasePRs: true,
     events: on(
       [
         EventType.PULL_REQUEST_OPENED,
