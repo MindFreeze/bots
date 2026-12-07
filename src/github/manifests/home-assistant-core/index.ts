@@ -16,6 +16,7 @@ import { forbiddenFiles } from "../../rules/forbidden-files.js";
 import { mergeConflict } from "../../rules/merge-conflict.js";
 import { mergeTarget } from "../../rules/merge-target.js";
 import { pokeStacked } from "../../rules/poke-stacked.js";
+import { prTemplate } from "../../rules/pr-template.js";
 import { setIntegration } from "../../rules/set-integration.js";
 import {
   HomeAssistantRepository,
@@ -26,6 +27,7 @@ import type { RepoManifest } from "../types.js";
 import { coreForbiddenFiles } from "./forbidden-files.js";
 import { domainsFromFiles } from "./helpers/integration-domains.js";
 import { coreIssueContext } from "./issue-context.js";
+import { corePRTemplate } from "./pr-template.js";
 import { changeType } from "./rules/change-type.js";
 import { configFlowTests } from "./rules/config-flow-tests.js";
 import { dependencyBump } from "./rules/dependency-bump.js";
@@ -89,6 +91,10 @@ export const homeAssistantCore: RepoManifest = {
     platinumApproval,
 
     // Classification & process
+    prTemplate({
+      template: corePRTemplate,
+      requireContent: [corePRTemplate.sections.proposedChange],
+    }),
     changeType,
     fileShape,
     dependencyBump,
